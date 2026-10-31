@@ -1,0 +1,215 @@
+/* =====================================================
+   Layout F — 인터랙티브 탐색형 (제품/자료 전환, CSS 라디오 탭 기반)
+===================================================== */
+:root {
+  --color-primary: #0b3d62;
+  --color-primary-dark: #072840;
+  --color-accent: #1e9e8c;
+  --color-text: #222831;
+  --color-text-light: #6b7280;
+  --color-bg: #ffffff;
+  --color-bg-soft: #f5f7f9;
+  --color-border: #e5e8eb;
+  --max-width: 1200px;
+  --transition-f: 0.25s ease;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.65;
+}
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+img { display: block; max-width: 100%; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+
+.design-badge {
+  position: fixed; left: 20px; bottom: 20px; z-index: 2000;
+  padding: 8px 14px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+  background: var(--color-primary); color: #fff; border-radius: 20px;
+}
+
+.inner-f { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+
+/* --- 상단 바 --- */
+.bar-f {
+  position: sticky; top: 0; z-index: 500;
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: var(--max-width); margin: 0 auto; padding: 20px 24px;
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(6px);
+}
+.bar-f-logo img { height: 36px; width: auto; object-fit: contain; }
+.bar-f-nav { display: flex; gap: 28px; }
+.bar-f-nav a { font-size: 14px; font-weight: 700; color: var(--color-text); transition: color var(--transition-f); }
+.bar-f-nav a:hover { color: var(--color-accent); }
+
+/* --- HERO --- */
+.hero-f { position: relative; padding: 0; text-align: center; overflow: hidden; color: #ffffff; }
+.hero-f-media { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.hero-f-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,40,64,0.74) 0%, rgba(7,40,64,0.5) 45%, rgba(7,40,64,0.82) 100%); }
+.hero-f-content { position: relative; z-index: 2; max-width: var(--max-width); margin: 0 auto; padding: 96px 24px 100px; }
+.hero-f-eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #9fd8cd; margin: 0 0 16px; }
+.hero-f-title { font-size: clamp(38px, 6vw, 72px); font-weight: 800; color: #ffffff; margin: 0 0 16px; }
+.hero-f-desc { font-size: 16px; color: #e6edf2; margin: 0 0 48px; }
+.hero-f-guide { font-size: 12.5px; font-weight: 700; letter-spacing: 0.05em; color: #cfe3ea; margin: 0 0 16px; }
+.hero-f-chips { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.hero-f-chip {
+  padding: 13px 28px; border-radius: 30px; border: 1.5px solid rgba(255,255,255,0.6);
+  font-size: 14px; font-weight: 700; color: #ffffff;
+  transition: background var(--transition-f), color var(--transition-f), border-color var(--transition-f), transform var(--transition-f);
+}
+.hero-f-chip:hover, .hero-f-chip:focus-visible {
+  background: var(--color-accent); border-color: var(--color-accent); color: #fff; transform: translateY(-3px);
+}
+
+/* --- 공통 섹션 헤드 --- */
+.about-f, .products-f, .archive-f { max-width: var(--max-width); margin: 0 auto; padding: 96px 24px; }
+.products-f { background: var(--color-bg-soft); max-width: none; }
+.products-f > * { max-width: var(--max-width); margin-left: auto; margin-right: auto; }
+.section-eyebrow-f { text-align: center; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; color: var(--color-accent); margin: 0 0 12px; }
+.section-title-f { text-align: center; font-size: clamp(24px, 3vw, 34px); font-weight: 800; color: var(--color-primary); margin: 0 0 40px; }
+
+.link-more-f { display: inline-flex; gap: 6px; font-weight: 700; color: var(--color-primary); border-bottom: 2px solid var(--color-primary); padding-bottom: 3px; transition: color var(--transition-f), border-color var(--transition-f); }
+.link-more-f:hover, .link-more-f:focus-visible { color: var(--color-accent); border-color: var(--color-accent); }
+
+/* -----------------------------------------------------
+   스위처 공통 (CSS 라디오 탭 — JS 없이도 동작)
+----------------------------------------------------- */
+.switch-f-radio {
+  position: absolute;
+  width: 1px; height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.switch-f-panel { display: none; }
+.switch-f-panel.is-active-fallback { display: block; } /* JS 없을 때 대비용(사용 안 해도 무해) */
+
+@keyframes panelFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- ABOUT 스위처 --- */
+.about-f-lead { text-align: center; font-size: 18px; font-weight: 600; max-width: 680px; margin: 0 auto 10px; }
+.about-f-lead strong { color: var(--color-accent); }
+.about-f-subhead { text-align: center; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: var(--color-primary); margin: 0 0 36px; }
+
+.about-tabs-f { display: flex; justify-content: center; gap: 10px; margin-bottom: 28px; flex-wrap: wrap; }
+.about-tabs-f .switch-f-tab {
+  padding: 10px 22px; border-radius: 20px; border: 1.5px solid var(--color-border);
+  font-size: 13.5px; font-weight: 700; color: var(--color-text-light); cursor: pointer;
+  transition: all var(--transition-f);
+}
+#about-r1:checked ~ .about-tabs-f label[for="about-r1"],
+#about-r2:checked ~ .about-tabs-f label[for="about-r2"] {
+  background: var(--color-primary); border-color: var(--color-primary); color: #fff;
+}
+.about-switch-f:has(#about-r1:focus-visible) label[for="about-r1"],
+.about-switch-f:has(#about-r2:focus-visible) label[for="about-r2"] {
+  outline: 2px solid var(--color-accent); outline-offset: 2px;
+}
+#about-r1:checked ~ .about-panels-f #about-panel-1 { display: block; animation: panelFadeIn 0.4s ease; }
+#about-r2:checked ~ .about-panels-f #about-panel-2 { display: block; animation: panelFadeIn 0.4s ease; }
+.about-panels-f { max-width: 680px; margin: 0 auto; text-align: center; min-height: 140px; }
+.about-panels-f p { color: var(--color-text-light); font-size: 15px; margin: 0 0 24px; }
+
+/* --- PRODUCTS 스위처 --- */
+.product-switch-f { display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: start; }
+.product-tabs-f { display: flex; flex-direction: column; gap: 8px; }
+.product-tab-f {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 18px; border-radius: 10px; background: #ffffff; border: 1px solid var(--color-border);
+  cursor: pointer; transition: all var(--transition-f);
+}
+.product-tab-f-thumb { width: 44px; height: 44px; flex-shrink: 0; border-radius: 8px; overflow: hidden; background: var(--color-bg-soft); }
+.product-tab-f-num { font-size: 12px; font-weight: 800; color: var(--color-border); }
+.product-tab-f-name { font-size: 14.5px; font-weight: 700; color: var(--color-text); }
+#prod-r1:checked ~ .product-tabs-f label[for="prod-r1"],
+#prod-r2:checked ~ .product-tabs-f label[for="prod-r2"],
+#prod-r3:checked ~ .product-tabs-f label[for="prod-r3"],
+#prod-r4:checked ~ .product-tabs-f label[for="prod-r4"] {
+  background: var(--color-primary); border-color: var(--color-primary);
+}
+#prod-r1:checked ~ .product-tabs-f label[for="prod-r1"] .product-tab-f-num,
+#prod-r2:checked ~ .product-tabs-f label[for="prod-r2"] .product-tab-f-num,
+#prod-r3:checked ~ .product-tabs-f label[for="prod-r3"] .product-tab-f-num,
+#prod-r4:checked ~ .product-tabs-f label[for="prod-r4"] .product-tab-f-num { color: #7fd8c9; }
+#prod-r1:checked ~ .product-tabs-f label[for="prod-r1"] .product-tab-f-name,
+#prod-r2:checked ~ .product-tabs-f label[for="prod-r2"] .product-tab-f-name,
+#prod-r3:checked ~ .product-tabs-f label[for="prod-r3"] .product-tab-f-name,
+#prod-r4:checked ~ .product-tabs-f label[for="prod-r4"] .product-tab-f-name { color: #ffffff; }
+
+.product-switch-f:has(#prod-r1:focus-visible) label[for="prod-r1"],
+.product-switch-f:has(#prod-r2:focus-visible) label[for="prod-r2"],
+.product-switch-f:has(#prod-r3:focus-visible) label[for="prod-r3"],
+.product-switch-f:has(#prod-r4:focus-visible) label[for="prod-r4"] {
+  outline: 2px solid var(--color-accent); outline-offset: 2px;
+}
+
+#prod-r1:checked ~ .product-panels-f #prod-panel-1,
+#prod-r2:checked ~ .product-panels-f #prod-panel-2,
+#prod-r3:checked ~ .product-panels-f #prod-panel-3,
+#prod-r4:checked ~ .product-panels-f #prod-panel-4 {
+  display: grid; animation: panelFadeIn 0.4s ease;
+}
+.product-panel-f { grid-template-columns: 240px 1fr; gap: 36px; align-items: center; background: #ffffff; border-radius: 14px; padding: 32px; border: 1px solid var(--color-border); }
+.product-panel-f-media { aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden; background: var(--color-bg-soft); }
+.product-panel-f-text h3 { margin: 0 0 8px; font-size: 24px; font-weight: 800; color: var(--color-primary); }
+.product-panel-f-text .category { margin: 0 0 10px; font-size: 13px; font-weight: 700; color: var(--color-accent); }
+.product-panel-f-text .detail { margin: 0 0 20px; font-size: 14.5px; color: var(--color-text-light); }
+
+/* --- ARCHIVE 스위처 --- */
+.archive-tabs-f { display: flex; justify-content: center; gap: 10px; margin-bottom: 32px; flex-wrap: wrap; }
+.archive-tabs-f .switch-f-tab {
+  padding: 11px 24px; border-radius: 20px; border: 1.5px solid var(--color-border);
+  font-size: 13.5px; font-weight: 700; color: var(--color-text-light); cursor: pointer; transition: all var(--transition-f);
+}
+#arch-r1:checked ~ .archive-tabs-f label[for="arch-r1"],
+#arch-r2:checked ~ .archive-tabs-f label[for="arch-r2"] {
+  background: var(--color-primary); border-color: var(--color-primary); color: #fff;
+}
+.archive-switch-f:has(#arch-r1:focus-visible) label[for="arch-r1"],
+.archive-switch-f:has(#arch-r2:focus-visible) label[for="arch-r2"] {
+  outline: 2px solid var(--color-accent); outline-offset: 2px;
+}
+#arch-r1:checked ~ .archive-panels-f #arch-panel-1,
+#arch-r2:checked ~ .archive-panels-f #arch-panel-2 {
+  display: grid; animation: panelFadeIn 0.4s ease;
+}
+.archive-panel-f { grid-template-columns: 220px 1fr; gap: 32px; align-items: center; max-width: 760px; margin: 0 auto; }
+.archive-panel-f img { aspect-ratio: 4 / 3; border-radius: 10px; }
+.archive-panel-f-text h3 { margin: 0 0 8px; font-size: 20px; font-weight: 800; color: var(--color-primary); }
+.archive-panel-f-text p { margin: 0 0 16px; font-size: 14px; color: var(--color-text-light); }
+
+/* --- FOOTER --- */
+.footer-f { background: var(--color-primary-dark); color: #c6d2db; padding: 56px 24px 32px; }
+.footer-f-top { max-width: var(--max-width); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+.footer-f-logo { font-size: 16px; font-weight: 800; color: #fff; }
+.footer-f-links { display: flex; gap: 22px; flex-wrap: wrap; }
+.footer-f-links a { font-size: 13px; transition: color var(--transition-f); }
+.footer-f-links a:hover { color: #fff; }
+.footer-f-info { max-width: var(--max-width); margin: 0 auto; padding-top: 20px; font-size: 12px; line-height: 1.8; color: #8fa1af; }
+.footer-f-copy { margin-top: 10px; color: #64798a; }
+
+/* -----------------------------------------------------
+   RESPONSIVE
+----------------------------------------------------- */
+@media (max-width: 860px) {
+  .bar-f-nav { gap: 16px; }
+  .bar-f-nav a { font-size: 12.5px; }
+
+  .product-switch-f { grid-template-columns: 1fr; }
+  .product-tabs-f { flex-direction: row; overflow-x: auto; gap: 10px; padding-bottom: 4px; }
+  .product-tab-f { flex-shrink: 0; }
+
+  .product-panel-f, .archive-panel-f { grid-template-columns: 1fr; text-align: center; }
+  .product-panel-f-media, .archive-panel-f img { max-width: 220px; margin: 0 auto 20px; }
+}
+
+@media (max-width: 560px) {
+  .hero-f-chips { flex-direction: column; align-items: stretch; }
+  .about-f, .products-f, .archive-f { padding: 64px 20px; }
+}

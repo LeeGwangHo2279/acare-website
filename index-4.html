@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KDT 한국탈취기술(주) | Safe air Guard. (Layout C · Bento)</title>
+<link rel="stylesheet" href="style-c.css">
+</head>
+<body>
+<div class="design-badge">Layout C · 비대칭 벤토 그리드</div>
+
+<header class="topbar">
+  <a href="index.html" class="topbar-logo">
+    <img src="images/logo-kdt.png" alt="KDT 한국탈취기술(주)">
+  </a>
+  <p class="topbar-tagline">신뢰할 수 있는 기술로 안전한 공기 환경을 지킵니다.</p>
+  <button class="topbar-menu-btn" id="drawerToggle" type="button">전체메뉴</button>
+</header>
+
+<aside class="drawer" id="drawer">
+  <button class="drawer-close" id="drawerClose" aria-label="닫기">&times;</button>
+  <div class="drawer-group">
+    <p>회사소개</p>
+    <ul>
+      <li><a href="about-overview.html">회사개요</a></li>
+      <li><a href="about-history.html">회사연혁</a></li>
+      <li><a href="certificate.html">인증/특허</a></li>
+      <li><a href="about-location.html">오시는길</a></li>
+    </ul>
+  </div>
+  <div class="drawer-group">
+    <p>제품소개</p>
+    <ul>
+      <li><a href="product-orderbreak.html">산업용 탈취기</a></li>
+      <li><a href="product-biochemical.html">친환경 바이오케미칼</a></li>
+      <li><a href="product-airpressure.html">안전한 에어프레셔</a></li>
+      <li><a href="product-diffuser.html">용존포기기</a></li>
+    </ul>
+  </div>
+  <div class="drawer-group">
+    <p>기술자료</p>
+    <ul>
+      <li><a href="files/KDT_탈취기_카탈로그.pdf" download>카탈로그</a></li>
+    </ul>
+  </div>
+  <div class="drawer-group">
+    <p>고객지원</p>
+    <ul>
+      <li><a href="notice.html">공지사항</a></li>
+      <li><a href="contact.html">고객문의</a></li>
+    </ul>
+  </div>
+</aside>
+<div class="drawer-dim" id="drawerDim"></div>
+
+<main>
+  <!-- ============ 벤토 대시보드 ============ -->
+  <section class="bento">
+    <div class="bento-grid">
+
+      <div class="bento-tile tile-hero">
+        <div class="hero-slides">
+          <div class="hero-slide is-active" style="background-image:url('images/hero-1.jpg');"></div>
+          <div class="hero-slide" style="background-image:url('images/hero-2.jpg'); background-position:center 60%;"></div>
+          <div class="hero-slide" style="background-image:url('images/hero-3.jpg'); background-position:center 30%;"></div>
+          <div class="hero-slide" style="background-image:url('images/hero-4.jpg'); background-position:center 38%;"></div>
+        </div>
+        <div class="tile-hero-overlay"></div>
+        <div class="tile-hero-content">
+          <p class="eyebrow">KDT KOREA DEODORIZATION TECHNOLOGY</p>
+          <h1>Safe air Guard.</h1>
+          <a href="about-overview.html" class="btn-primary">회사소개 바로가기</a>
+        </div>
+      </div>
+
+      <a href="about-overview.html" class="bento-tile tile-about">
+        <img src="images/company-overview.png" alt="회사 전경 사진">
+        <div class="tile-about-text">
+          <p class="eyebrow-small">ABOUT US</p>
+          <h2>한국탈취기술(주)를 소개합니다</h2>
+          <p>깨끗한 환경으로 건강한 삶을 약속합니다.</p>
+          <span class="tile-link">자세히 보기 &rarr;</span>
+        </div>
+      </a>
+
+      <a href="product-orderbreak.html" class="bento-tile tile-product">
+        <img src="images/product-thumb-1.png?v=2" alt="산업용 탈취기">
+        <div class="tile-product-text">
+          <strong>산업용 탈취기</strong>
+          <em>Odor Break</em>
+          <span>컴팩트 일체형 설계 / 충진물 없는 내부구조</span>
+        </div>
+      </a>
+      <a href="product-biochemical.html" class="bento-tile tile-product">
+        <img src="images/product-thumb-2.png" alt="친환경 바이오케미칼">
+        <div class="tile-product-text">
+          <strong>친환경 바이오케미칼</strong>
+          <em>100% 천연 식물성 추출물</em>
+          <span>산업용 · 생활용 악취 저감 솔루션</span>
+        </div>
+      </a>
+      <a href="product-airpressure.html" class="bento-tile tile-product">
+        <img src="images/product-thumb-3.png" alt="안전한 에어프레셔">
+        <div class="tile-product-text">
+          <strong>안전한 에어프레셔</strong>
+          <em>Air Fresher</em>
+          <span>다중이용시설 맞춤 공기 공급 장치</span>
+        </div>
+      </a>
+      <a href="product-diffuser.html" class="bento-tile tile-product">
+        <img src="images/product-thumb-4.png" alt="용존포기기">
+        <div class="tile-product-text">
+          <strong>용존포기기</strong>
+          <em>Dissolved Aerator</em>
+          <span>외부공급 산기시설이 없는 자흡식 공기공급장치</span>
+        </div>
+      </a>
+
+      <a href="files/KDT_탈취기_카탈로그.pdf" download class="bento-tile tile-resource">
+        <img src="images/catalog/page-01.png" alt="카탈로그 다운로드" style="object-position:center 35%;">
+        <div class="tile-resource-text">
+          <span class="tile-resource-icon">&#11015;</span>
+          <h3>카탈로그 다운로드</h3>
+          <p>제품 카탈로그 PDF를 내려받아 확인하세요</p>
+        </div>
+      </a>
+      <a href="certificate.html" class="bento-tile tile-resource">
+        <img src="images/certificates-cover.jpg" alt="인증 및 특허">
+        <div class="tile-resource-text">
+          <span class="tile-resource-icon">&#128269;</span>
+          <h3>인증 및 특허</h3>
+          <p>기술력을 증명하는 인증서와 특허를 확인하세요</p>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ============ 회사소개 상세 (벤토 요약 카드의 전문) ============ -->
+  <section class="detail-section">
+    <p class="section-eyebrow">MORE ABOUT US</p>
+    <h2 class="section-title">한국탈취기술(주) 이야기</h2>
+    <div class="detail-copy">
+      <p class="about-subhead">NATURAL 한국탈취기술(주)</p>
+      <p>
+        한국탈취기술(주)는 첨단기술과 더 좋은 품질의 천연 추출물을 사용하여 냄새를 없애는
+        효과를 극대화 시키고 기존의 제품들의 부작용을 없애고 제품의 효과를 소비자에게
+        제대로 알릴 수 있도록 하기 위해 많은 시간과 노력을 투자하여 관련기술의 선진국인
+        미국의 연구소와 함께 생활 속에 발생되는 냄새를 없애주기 위해 인체에 무해한
+        100% 천연 식물성 추출물로 이루어진 친환경 탈취제 프리코(freeco)를 연구 개발
+        하였습니다.
+      </p>
+      <p>
+        또한, 산업의 발전으로 현대인의 건강을 치명적으로 위협하는 초미세먼지를 걸러주는
+        관련 기술의 세계에서 독보적으로 앞서있는 독일과 스위스의 회사등과 제휴, 그 기술과
+        제품을 공급받아 이를 이용하여 현대인이 겪고 있는 각종 호흡기 관련된 질환들을
+        효율적이고 획기적으로 개선시켜 보다 안전하고 건강하게 살 수 있는 권리를 되찾아
+        줄 수 있는 사랑 받는 기업이 되겠습니다.
+      </p>
+      <a href="about-overview.html" class="link-more">회사개요 자세히 보기 &rarr;</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <span class="footer-logo">KDT 한국탈취기술(주)</span>
+    <ul class="footer-links">
+      <li><a href="about-overview.html">회사개요</a></li>
+      <li><a href="files/KDT_탈취기_카탈로그.pdf" download>카탈로그</a></li>
+      <li><a href="notice.html">공지사항</a></li>
+      <li><a href="contact.html">고객문의</a></li>
+    </ul>
+  </div>
+  <div class="footer-info">
+    <p>상호 : 한국탈취기술(주) &nbsp;|&nbsp; 대표자 : 000 &nbsp;|&nbsp; 사업자등록번호 : 000-00-00000</p>
+    <p>주소 : 00도 00시 00구 00로 00 &nbsp;|&nbsp; TEL : 000-0000-0000 &nbsp;|&nbsp; FAX : 000-0000-0000</p>
+    <p class="footer-copy">&copy; 2026 KDT Korea Deodorization Technology Co., Ltd. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script src="script-c.js"></script>
+</body>
+</html>
