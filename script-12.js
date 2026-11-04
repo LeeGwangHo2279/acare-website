@@ -17,8 +17,9 @@ document.addEventListener('DOMContentLoaded', function () {
   var current = 0;
   var locked = false;
 
-  function isDesktopMode() {
-    return window.matchMedia('(min-width: 861px)').matches;
+  function lockFor(ms) {
+    locked = true;
+    setTimeout(function () { locked = false; }, ms);
   }
 
   function goTo(i) {
@@ -35,31 +36,46 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  /* 휠 스크롤로 표지 전환 (데스크톱 전용, 내부 스크롤 영역은 우선 그대로 둠) */
+  /* 내부 스크롤 영역(회사소개/자료실)이 끝까지 스크롤됐는지 판단 */
+  function blockedByInnerScroll(target, deltaY) {
+    var scrollable = target.closest ? target.closest('.h12-about-scroll') : null;
+    if (!scrollable) { return false; }
+    var atTop = scrollable.scrollTop <= 0;
+    var atBottom = scrollable.scrollTop + scrollable.clientHeight >= scrollable.scrollHeight - 1;
+    if (deltaY > 0 && !atBottom) { return true; }
+    if (deltaY < 0 && !atTop) { return true; }
+    return false;
+  }
+
+  /* 휠 스크롤로 표지 전환 (PC/트랙패드) */
   mainEl.addEventListener('wheel', function (e) {
-    if (!isDesktopMode()) { return; }
-
-    var scrollable = e.target.closest ? e.target.closest('.h12-about-scroll') : null;
-    if (scrollable) {
-      var atTop = scrollable.scrollTop <= 0;
-      var atBottom = scrollable.scrollTop + scrollable.clientHeight >= scrollable.scrollHeight - 1;
-      if (e.deltaY > 0 && !atBottom) { return; }
-      if (e.deltaY < 0 && !atTop) { return; }
-    }
-
+    if (blockedByInnerScroll(e.target, e.deltaY)) { return; }
     if (Math.abs(e.deltaY) < 10) { return; }
     e.preventDefault();
     if (locked) { return; }
-    locked = true;
     goTo(current + (e.deltaY > 0 ? 1 : -1));
-    setTimeout(function () { locked = false; }, 700);
+    lockFor(700);
   }, { passive: false });
 
   /* 키보드로도 표지 전환 */
   window.addEventListener('keydown', function (e) {
-    if (!isDesktopMode()) { return; }
     if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); goTo(current + 1); }
     if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); goTo(current - 1); }
   });
+
+  /* 터치 스와이프로 표지 전환 (모바일) */
+  var touchStartY = 0;
+  mainEl.addEventListener('touchstart', function (e) {
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  mainEl.addEventListener('touchend', function (e) {
+    var deltaY = touchStartY - e.changedTouches[0].clientY;
+    if (Math.abs(deltaY) < 40) { return; }
+    if (blockedByInnerScroll(e.target, deltaY)) { return; }
+    if (locked) { return; }
+    goTo(current + (deltaY > 0 ? 1 : -1));
+    lockFor(500);
+  }, { passive: true });
 
 });

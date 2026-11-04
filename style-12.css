@@ -98,26 +98,27 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 @keyframes h12Wheel { 0% { transform: translate(-50%, 0); opacity: 1; } 70% { transform: translate(-50%, 9px); opacity: 0; } 100% { opacity: 0; } }
 
 /* -----------------------------------------------------
-   RESPONSIVE — 모바일에서는 고정 셸을 풀고 일반 스크롤로 전환
+   RESPONSIVE — 모바일도 고정 셸 유지, 터치 스와이프로 표지 전환
 ----------------------------------------------------- */
 @media (max-width: 860px) {
   .h12-nav { display: none; }
   .h12-toggle { display: flex; }
-  .h12-side, .h12-scroll-hint { display: none; }
+  .h12-scroll-hint { display: none; }
 
-  html, body { height: auto; overflow: auto; }
-  .h12-shell { height: auto; }
-  .h12-main { height: auto; }
-  .h12-screen {
-    position: static; opacity: 1; visibility: visible;
-    min-height: 70vh; padding: 60px 20px;
-  }
-  .h12-circle { width: 104px; height: 104px; font-size: 12.5px; }
-  .h12-full-title { font-size: clamp(30px, 9vw, 52px); }
-  .h12-about-scroll { height: auto; overflow: visible; padding: 0; }
+  .h12-circle { width: 92px; height: 92px; font-size: 12px; padding: 8px; }
+  .h12-circles { gap: 14px; }
+  .h12-full-title { font-size: clamp(28px, 9vw, 48px); margin-bottom: 28px; }
+
   .h12-about-row { grid-template-columns: 1fr; }
-  .h12-about-img { max-width: 260px; margin: 0 auto; }
-  .h12-footer { flex-direction: column; gap: 8px; padding: 20px; }
+  .h12-about-img { max-width: 220px; margin: 0 auto; }
+  .h12-about-headline { font-size: 17px; }
+  .h12-footer { font-size: 10.5px; gap: 12px; padding: 10px 16px; }
+  .h12-footer-info { display: none; }
+
+  /* 우측 인디케이터는 글자 대신 점만 표시 */
+  .h12-side { right: 14px; gap: 10px; }
+  .h12-side-link { font-size: 0; gap: 0; }
+  .h12-side-link span { width: 7px; height: 7px; }
 }
 
 @media (max-width: 560px) {
