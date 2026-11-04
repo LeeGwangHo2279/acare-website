@@ -7,145 +7,151 @@
 <link rel="stylesheet" href="style-12.css">
 </head>
 <body>
-<div class="design-badge">Ref 2 · 유성엔지니어링 스타일 (풀스크린 + 서클버튼)</div>
+<div class="design-badge">Ref 2 · 유성엔지니어링 스타일 (고정 헤더/메인/푸터, 표지 전환형)</div>
 
-<header class="h12-bar">
-  <a href="index.html" class="h12-logo"><img src="images/logo-kdt.png" alt="KDT 한국탈취기술(주)"></a>
-  <nav class="h12-nav">
+<div class="h12-shell">
+
+  <!-- ============ 헤더 (항상 고정) ============ -->
+  <header class="h12-bar">
+    <a href="index.html" class="h12-logo"><img src="images/logo-kdt.png" alt="KDT 한국탈취기술(주)"></a>
+    <nav class="h12-nav">
+      <a href="product-orderbreak.html">산업용 탈취기</a>
+      <a href="product-biochemical.html">친환경 바이오케미칼</a>
+      <a href="product-airpressure.html">안전한 에어프레셔</a>
+      <a href="product-diffuser.html">용존포기기</a>
+    </nav>
+    <button class="h12-toggle" id="h12Toggle" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+  </header>
+
+  <nav class="h12-mobile-nav" id="h12MobileNav">
     <a href="product-orderbreak.html">산업용 탈취기</a>
     <a href="product-biochemical.html">친환경 바이오케미칼</a>
     <a href="product-airpressure.html">안전한 에어프레셔</a>
     <a href="product-diffuser.html">용존포기기</a>
+    <a href="about-overview.html">회사소개</a>
+    <a href="certificate.html">인증/특허</a>
+    <a href="contact.html">고객문의</a>
   </nav>
-  <button class="h12-toggle" id="h12Toggle" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
-</header>
 
-<nav class="h12-mobile-nav" id="h12MobileNav">
-  <a href="product-orderbreak.html">산업용 탈취기</a>
-  <a href="product-biochemical.html">친환경 바이오케미칼</a>
-  <a href="product-airpressure.html">안전한 에어프레셔</a>
-  <a href="product-diffuser.html">용존포기기</a>
-  <a href="about-overview.html">회사소개</a>
-  <a href="certificate.html">인증/특허</a>
-  <a href="contact.html">고객문의</a>
-</nav>
+  <!-- ============ 메인 (표지가 전환되는 영역, 화면 하나로 고정) ============ -->
+  <main class="h12-main" id="h12Main">
 
-<!-- ============ 우측 섹션 인디케이터 ============ -->
-<nav class="h12-side" id="h12Side">
-  <a href="#h12-s1" class="h12-side-link is-active" data-target="h12-s1">산업용 탈취기<span></span></a>
-  <a href="#h12-s2" class="h12-side-link" data-target="h12-s2">친환경 바이오케미칼<span></span></a>
-  <a href="#h12-s3" class="h12-side-link" data-target="h12-s3">안전한 에어프레셔<span></span></a>
-  <a href="#h12-s4" class="h12-side-link" data-target="h12-s4">용존포기기<span></span></a>
-  <a href="#h12-about" class="h12-side-link" data-target="h12-about">회사소개<span></span></a>
-</nav>
+    <section class="h12-screen is-active" data-idx="0" style="background-image:url('images/hero-1.jpg');">
+      <div class="h12-full-dim"></div>
+      <h2 class="h12-full-title">산업용 탈취기</h2>
+      <div class="h12-circles">
+        <a href="product-orderbreak.html" class="h12-circle">제품설명</a>
+        <a href="certificate.html" class="h12-circle">인증 및 특허</a>
+        <a href="files/KDT_탈취기_카탈로그.pdf" download class="h12-circle">카탈로그</a>
+      </div>
+    </section>
 
-<main>
+    <section class="h12-screen" data-idx="1" style="background-image:url('images/hero-2.jpg');">
+      <div class="h12-full-dim"></div>
+      <h2 class="h12-full-title">친환경 바이오케미칼</h2>
+      <div class="h12-circles">
+        <a href="product-biochemical.html" class="h12-circle">제품설명</a>
+        <a href="certificate.html" class="h12-circle">인증 및 특허</a>
+        <a href="files/KDT_탈취기_카탈로그.pdf" download class="h12-circle">카탈로그</a>
+      </div>
+    </section>
 
-  <!-- ============ 01 산업용 탈취기 ============ -->
-  <section class="h12-full" id="h12-s1" style="background-image:url('images/hero-1.jpg');">
-    <div class="h12-full-dim"></div>
-    <h2 class="h12-full-title">산업용 탈취기</h2>
-    <div class="h12-circles">
-      <a href="product-orderbreak.html" class="h12-circle">제품설명</a>
-      <a href="certificate.html" class="h12-circle">인증 및 특허</a>
-      <a href="files/KDT_탈취기_카탈로그.pdf" download class="h12-circle">카탈로그</a>
-    </div>
-    <p class="h12-scroll-hint"><i></i></p>
-  </section>
+    <section class="h12-screen" data-idx="2" style="background-image:url('images/hero-3.jpg');">
+      <div class="h12-full-dim"></div>
+      <h2 class="h12-full-title">안전한 에어프레셔</h2>
+      <div class="h12-circles">
+        <a href="product-airpressure.html" class="h12-circle">제품설명</a>
+        <a href="certificate.html" class="h12-circle">인증 및 특허</a>
+        <a href="files/KDT_탈취기_카탈로그.pdf" download class="h12-circle">카탈로그</a>
+      </div>
+    </section>
 
-  <!-- ============ 02 친환경 바이오케미칼 ============ -->
-  <section class="h12-full" id="h12-s2" style="background-image:url('images/hero-2.jpg');">
-    <div class="h12-full-dim"></div>
-    <h2 class="h12-full-title">친환경 바이오케미칼</h2>
-    <div class="h12-circles">
-      <a href="product-biochemical.html" class="h12-circle">제품설명</a>
-      <a href="certificate.html" class="h12-circle">인증 및 특허</a>
-      <a href="files/KDT_탈취기_카탈로그.pdf" download class="h12-circle">카탈로그</a>
-    </div>
-    <p class="h12-scroll-hint"><i></i></p>
-  </section>
+    <section class="h12-screen" data-idx="3" style="background-image:url('images/hero-4.jpg');">
+      <div class="h12-full-dim"></div>
+      <h2 class="h12-full-title">용존포기기</h2>
+      <div class="h12-circles">
+        <a href="product-diffuser.html" class="h12-circle">제품설명</a>
+        <a href="certificate.html" class="h12-circle">인증 및 특허</a>
+        <a href="files/KDT_탈취기_카탈로그.pdf" download class="h12-circle">카탈로그</a>
+      </div>
+    </section>
 
-  <!-- ============ 03 안전한 에어프레셔 ============ -->
-  <section class="h12-full" id="h12-s3" style="background-image:url('images/hero-3.jpg');">
-    <div class="h12-full-dim"></div>
-    <h2 class="h12-full-title">안전한 에어프레셔</h2>
-    <div class="h12-circles">
-      <a href="product-airpressure.html" class="h12-circle">제품설명</a>
-      <a href="certificate.html" class="h12-circle">인증 및 특허</a>
-      <a href="files/KDT_탈취기_카탈로그.pdf" download class="h12-circle">카탈로그</a>
-    </div>
-    <p class="h12-scroll-hint"><i></i></p>
-  </section>
+    <!-- 05 회사소개: 내용이 많아서 이 화면 안에서는 내부 스크롤로 처리 -->
+    <section class="h12-screen h12-screen-light" data-idx="4">
+      <div class="h12-about-scroll">
+        <p class="h12-eyebrow">회사소개</p>
+        <h2 class="h12-about-headline"><strong>깨끗한 환경</strong>으로 건강한 삶을 약속하는<br>한국탈취기술(주)가 여러분의 미소를 지켜드립니다.</h2>
 
-  <!-- ============ 04 용존포기기 ============ -->
-  <section class="h12-full" id="h12-s4" style="background-image:url('images/hero-4.jpg');">
-    <div class="h12-full-dim"></div>
-    <h2 class="h12-full-title">용존포기기</h2>
-    <div class="h12-circles">
-      <a href="product-diffuser.html" class="h12-circle">제품설명</a>
-      <a href="certificate.html" class="h12-circle">인증 및 특허</a>
-      <a href="files/KDT_탈취기_카탈로그.pdf" download class="h12-circle">카탈로그</a>
-    </div>
-    <p class="h12-scroll-hint"><i></i></p>
-  </section>
-
-  <!-- ============ 05 회사소개 (풀스크린 → 일반 스크롤로 전환) ============ -->
-  <section class="h12-about" id="h12-about">
-    <div class="h12-inner">
-      <p class="h12-eyebrow">회사소개</p>
-      <h2 class="h12-about-headline"><strong>깨끗한 환경</strong>으로 건강한 삶을 약속하는<br>한국탈취기술(주)가 여러분의 미소를 지켜드립니다.</h2>
-
-      <div class="h12-about-row">
-        <div class="h12-about-img"><img src="images/company-overview.png" alt="회사 전경 사진"></div>
-        <div class="h12-about-copy">
-          <p class="h12-subhead">NATURAL 한국탈취기술(주)</p>
-          <p>
-            한국탈취기술(주)는 첨단기술과 더 좋은 품질의 천연 추출물을 사용하여 냄새를 없애는
-            효과를 극대화 시키고 기존의 제품들의 부작용을 없애고 제품의 효과를 소비자에게
-            제대로 알릴 수 있도록 하기 위해 많은 시간과 노력을 투자하여 관련기술의 선진국인
-            미국의 연구소와 함께 생활 속에 발생되는 냄새를 없애주기 위해 인체에 무해한
-            100% 천연 식물성 추출물로 이루어진 친환경 탈취제 프리코(freeco)를 연구 개발
-            하였습니다.
-          </p>
-          <p>
-            또한, 산업의 발전으로 현대인의 건강을 치명적으로 위협하는 초미세먼지를 걸러주는
-            관련 기술의 세계에서 독보적으로 앞서있는 독일과 스위스의 회사등과 제휴, 그 기술과
-            제품을 공급받아 이를 이용하여 현대인이 겪고 있는 각종 호흡기 관련된 질환들을
-            효율적이고 획기적으로 개선시켜 보다 안전하고 건강하게 살 수 있는 권리를 되찾아
-            줄 수 있는 사랑 받는 기업이 되겠습니다.
-          </p>
-          <a href="about-overview.html" class="h12-link">회사개요 자세히 보기 &rarr;</a>
+        <div class="h12-about-row">
+          <div class="h12-about-img"><img src="images/company-overview.png" alt="회사 전경 사진"></div>
+          <div class="h12-about-copy">
+            <p class="h12-subhead">NATURAL 한국탈취기술(주)</p>
+            <p>
+              한국탈취기술(주)는 첨단기술과 더 좋은 품질의 천연 추출물을 사용하여 냄새를 없애는
+              효과를 극대화 시키고 기존의 제품들의 부작용을 없애고 제품의 효과를 소비자에게
+              제대로 알릴 수 있도록 하기 위해 많은 시간과 노력을 투자하여 관련기술의 선진국인
+              미국의 연구소와 함께 생활 속에 발생되는 냄새를 없애주기 위해 인체에 무해한
+              100% 천연 식물성 추출물로 이루어진 친환경 탈취제 프리코(freeco)를 연구 개발
+              하였습니다.
+            </p>
+            <p>
+              또한, 산업의 발전으로 현대인의 건강을 치명적으로 위협하는 초미세먼지를 걸러주는
+              관련 기술의 세계에서 독보적으로 앞서있는 독일과 스위스의 회사등과 제휴, 그 기술과
+              제품을 공급받아 이를 이용하여 현대인이 겪고 있는 각종 호흡기 관련된 질환들을
+              효율적이고 획기적으로 개선시켜 보다 안전하고 건강하게 살 수 있는 권리를 되찾아
+              줄 수 있는 사랑 받는 기업이 되겠습니다.
+            </p>
+            <a href="about-overview.html" class="h12-link">회사개요 자세히 보기 &rarr;</a>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="h12-archive-row">
-        <a href="files/KDT_탈취기_카탈로그.pdf" download class="h12-archive-item">
-          <img src="images/catalog/page-01.png" alt="카탈로그 다운로드" style="object-position:center 35%;">
-          <span><strong>카탈로그 다운로드</strong><small>제품 카탈로그 PDF를 내려받아 확인하세요</small></span>
-        </a>
-        <a href="certificate.html" class="h12-archive-item">
-          <img src="images/certificates-cover.jpg" alt="인증 및 특허">
-          <span><strong>인증 및 특허</strong><small>기술력을 증명하는 인증서와 특허를 확인하세요</small></span>
-        </a>
+    <!-- 06 자료실 -->
+    <section class="h12-screen h12-screen-light" data-idx="5">
+      <div class="h12-about-scroll">
+        <p class="h12-eyebrow">자료실</p>
+        <h2 class="h12-about-headline">기술자료를 확인해보세요</h2>
+        <div class="h12-archive-row">
+          <a href="files/KDT_탈취기_카탈로그.pdf" download class="h12-archive-item">
+            <img src="images/catalog/page-01.png" alt="카탈로그 다운로드" style="object-position:center 35%;">
+            <span><strong>카탈로그 다운로드</strong><small>제품 카탈로그 PDF를 내려받아 확인하세요</small></span>
+          </a>
+          <a href="certificate.html" class="h12-archive-item">
+            <img src="images/certificates-cover.jpg" alt="인증 및 특허">
+            <span><strong>인증 및 특허</strong><small>기술력을 증명하는 인증서와 특허를 확인하세요</small></span>
+          </a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-</main>
+  </main>
 
-<footer class="h12-footer">
-  <div class="h12-inner">
-    <p>회사명 : 한국탈취기술(주) &nbsp;|&nbsp; 대표자 : 000</p>
-    <p>주소 : 00도 00시 00구 00로 00(하이테크밸리) &nbsp;|&nbsp; TEL : 000-0000-0000 &nbsp;|&nbsp; FAX : 000-0000-0000 &nbsp;|&nbsp; E-mail : info@kdt.co.kr</p>
-    <p class="h12-footer-note">
-      <a href="about-overview.html">회사개요</a> &nbsp;|&nbsp;
-      <a href="files/KDT_탈취기_카탈로그.pdf" download>카탈로그</a> &nbsp;|&nbsp;
-      <a href="notice.html">공지사항</a> &nbsp;|&nbsp;
+  <!-- ============ 푸터 (항상 고정) ============ -->
+  <footer class="h12-footer">
+    <span class="h12-footer-brand">한국탈취기술(주)</span>
+    <span class="h12-footer-info">주소 : 00도 00시 00구 00로 00 &nbsp;|&nbsp; TEL : 000-0000-0000 &nbsp;|&nbsp; E-mail : info@kdt.co.kr</span>
+    <span class="h12-footer-links">
+      <a href="about-overview.html">회사개요</a>
+      <a href="files/KDT_탈취기_카탈로그.pdf" download>카탈로그</a>
+      <a href="notice.html">공지사항</a>
       <a href="contact.html">고객문의</a>
-    </p>
-    <p class="h12-copy">Copyright &copy; KDT Korea Deodorization Technology Co., Ltd. All Rights Reserved.</p>
-  </div>
-</footer>
+    </span>
+  </footer>
+
+  <!-- ============ 우측 표지 인디케이터 ============ -->
+  <nav class="h12-side" id="h12Side">
+    <button class="h12-side-link is-active" data-idx="0">산업용 탈취기<span></span></button>
+    <button class="h12-side-link" data-idx="1">친환경 바이오케미칼<span></span></button>
+    <button class="h12-side-link" data-idx="2">안전한 에어프레셔<span></span></button>
+    <button class="h12-side-link" data-idx="3">용존포기기<span></span></button>
+    <button class="h12-side-link" data-idx="4">회사소개<span></span></button>
+    <button class="h12-side-link" data-idx="5">자료실<span></span></button>
+  </nav>
+
+  <p class="h12-scroll-hint"><i></i></p>
+
+</div>
 
 <script src="script-12.js"></script>
 </body>
